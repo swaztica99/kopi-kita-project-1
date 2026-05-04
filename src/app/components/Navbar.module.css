@@ -1,0 +1,223 @@
+.nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    z-index: 1000;
+    background: transparent;
+    transition: all 0.5s ease;
+    box-sizing: border-box;
+}
+
+.navScrolled {
+    background: rgba(0, 0, 0, 0.95);
+    height: 70px;
+    backdrop-filter: blur(15px);
+}
+
+.logoWrapper {
+    position: absolute;
+    left: 50%;
+    text-align: center;
+    transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+    z-index: 5;
+}
+
+.isHero {
+    top: 40vh;
+    transform: translateX(-50%) translateY(0);
+}
+
+.isScrolled {
+    top: 50%;
+    transform: translateX(-50%) translateY(-50%);
+}
+
+.mainTitle {
+    color: #fff;
+    margin: 0;
+    transition: font-size 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.isHero .mainTitle {
+    font-size: 7rem;
+    font-weight: 800;
+}
+
+.isScrolled .mainTitle {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.subtitle {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    margin-top: 15px;
+    letter-spacing: 4px;
+    transition: opacity 0.5s ease;
+}
+
+.isScrolled .subtitle {
+    opacity: 0;
+}
+
+.navLinks {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+    z-index: 10;
+}
+
+.navLinks a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 0.85rem;
+    transition: 0.3s;
+}
+
+.navLinks a:hover {
+    opacity: 0.5;
+}
+
+.rightSection {
+    display: flex;
+    align-items: center;
+    z-index: 1100;
+}
+
+.cta_button {
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 0.6rem 1.5rem;
+    border-radius: 50px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: 0.3s;
+}
+
+.cta_button:hover {
+    background-color: #ffffff;
+    color: #000;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+}
+
+/* HAMBURGER - VERSI 2 BAR */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    /* Pusatkan bar vertikal */
+    gap: 6px;
+    /* Jarak antar bar */
+    width: 24px;
+    height: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.bar {
+    width: 100%;
+    height: 1.5px;
+    background-color: #fff;
+    transition: all 0.3s ease;
+}
+
+.mobileOnly {
+    display: none;
+}
+
+/* RESPONSIVE */
+@media (max-width: 820px) {
+    .nav {
+        height: 80px;
+    }
+
+    .cta_button {
+        display: none;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .isHero .mainTitle {
+        font-size: 3.5rem;
+    }
+
+    .isHero {
+        top: 35vh;
+    }
+
+    .navLinks {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        height: 100vh;
+        background: #000;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: 0.5s ease;
+        margin: 0;
+        z-index: 1000;
+    }
+
+    .menuActive {
+        right: 0;
+    }
+
+    .navLinks a {
+        font-size: 1.5rem;
+        font-weight: 600;
+        opacity: 1;
+        padding: 1rem;
+    }
+
+    .mobileOnly {
+        display: block;
+        margin-top: 2rem;
+        width: 80%;
+    }
+
+    .mobileCta {
+        display: block;
+        background: transparent;
+        border: 1px solid #fff;
+        color: #fff;
+        text-align: center;
+        padding: 1rem;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        font-size: 1.1rem !important;
+    }
+
+    .mobileCta:hover {
+        background-color: #ffffff;
+        color: #000;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+    }
+
+    /* Animasi Silang untuk 2 Bar */
+    .hamburgerActive .bar:nth-child(1) {
+        transform: translateY(3.5px) rotate(45deg);
+    }
+
+    .hamburgerActive .bar:nth-child(2) {
+        transform: translateY(-4px) rotate(-45deg);
+    }
+}
+
+@media (max-width: 375px) {
+    .isScrolled .mainTitle {
+        margin-top: 0;
+    }
+}

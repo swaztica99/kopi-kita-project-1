@@ -1,142 +1,396 @@
-.page {
-  --background: #fafafa;
-  --foreground: #fff;
-
-  --text-primary: #000;
-  --text-secondary: #666;
-
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
-
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
-}
-
 .main {
-  display: flex;
-  flex: 1;
+  min-height: 100vh;
   width: 100%;
-  max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
+  overflow-x: hidden;
+  /* Mencegah layar bergeser ke kanan/kiri */
 }
 
-.intro {
+.heroSection {
+  height: 100vh;
+  width: 100%;
+  /* Pastikan path gambar benar */
+  background-image: url('/coffee-hero-1.png');
+  background-size: cover;
+  /* Center untuk memastikan kopi di tengah */
+  background-position: center;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
 }
 
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
+/* Gabungkan selector heroSection agar tidak redundan */
+.heroSection {
+  padding: 0 5%;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  /* Overlay sedikit lebih gelap agar teks putih tetap terbaca */
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.mainTitle {
+  color: #ffffff;
+  margin: 0;
+  font-weight: 800;
+  text-align: center;
+  transition: all 0.6s ease;
+}
+
+.titleBig {
+  font-size: 7rem;
+  letter-spacing: -2px;
+  line-height: 1;
+  /* Rapatkan line height agar elegan */
+}
+
+.titleSmall {
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+  margin-top: 1rem;
+  letter-spacing: 3px;
+}
+
+/* Section Konten */
+.contentSection {
+  background-color: #0a0a0a;
+  padding: 8rem 5%;
+  min-height: 100vh;
+}
+
+.sectionHeader {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.sectionTitle {
+  color: #fff;
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.menuGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  padding: 0 5%;
+}
+
+.menuCard {
+  background: #151515;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.menuCard:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.imagePlaceholder {
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  background-color: #1a1a1a;
+}
+
+.menuImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.menuCard:hover .menuImage {
+  transform: scale(1.1);
+}
+
+.cardContent {
+  padding: 2rem;
+}
+
+.menuName {
+  color: #fff;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.menuPrice {
+  color: #d4a373;
   font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
 }
 
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
+.menuDesc {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+  line-height: 1.6;
 }
 
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.ctas {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  max-width: 440px;
-  gap: 16px;
-  font-size: 14px;
-}
-
-.ctas a {
+.moreMenuContainer {
   display: flex;
   justify-content: center;
+  margin-top: 4rem;
+}
+
+.moreMenuButton {
+  text-decoration: none;
+  background-color: transparent;
+  color: #d4a373;
+  border: 1px solid #d4a373;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.moreMenuButton:hover {
+  background-color: #d4a373;
+  color: #000;
+  box-shadow: 0 0 20px rgba(212, 163, 115, 0.4);
+  transform: translateY(-3px);
+}
+
+/* Gallery Section */
+.gallerySection {
+  background-color: #0a0a0a;
+  padding: 5rem 5% 10rem;
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 300px;
+  gap: 15px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.galleryItem {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.galleryImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.galleryOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  /* Gelap saat hover */
+  display: flex;
   align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
-  cursor: pointer;
-  width: fit-content;
-  font-weight: 500;
+  justify-content: center;
+  opacity: 0;
+  /* Sembunyi secara default */
+  transition: opacity 0.4s ease;
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
+.galleryOverlay span {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 600;
+  border: 1px solid #d4a373;
+  padding: 0.8rem 1.5rem;
+  transform: translateY(20px);
+  transition: transform 0.4s ease;
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
+.galleryItem:hover .galleryOverlay {
+  opacity: 1;
 }
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
+.galleryItem:hover .galleryOverlay span {
+  transform: translateY(0);
+}
+
+/* Location Section */
+.locationSection {
+  background-color: #0d0d0d;
+  padding: 5rem 5% 10rem;
+}
+
+.locationGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.locationCard {
+  text-decoration: none;
+  background: #1a1a1a;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: block;
+}
+
+.locationImageWrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 100%;
+  overflow: hidden;
+  background-color: #151515;
+}
+
+.locationImg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.locationInfo {
+  padding: 2rem;
+  text-align: left;
+}
+
+.locationName {
+  color: #fff;
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.locationAddress {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+}
+
+.visitLabel {
+  display: inline-block;
+  color: #d4a373;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.visitLabel::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: #d4a373;
+  transition: width 0.3s ease;
+}
+
+/* INTERAKSI HOVER */
+.locationCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+.locationCard:hover .locationImg {
+  transform: scale(1.05);
+  /* Zoom tipis saja agar tidak berlebihan */
+}
+
+.locationCard:hover .visitLabel::after {
+  width: 100%;
+  /* Garis bawah memanjang saat hover */
+}
+
+/* RESPONSIVE BREAKPOINT */
+@media (max-width: 768px) {
+  .titleBig {
+    font-size: 3.5rem;
+    /* Perkecil agar tidak pecah di mobile */
+    letter-spacing: -1px;
   }
 
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
+  .subtitle {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    padding: 0 10px;
+  }
+
+  .galleryGrid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    grid-auto-rows: 200px !important;
+    /* Tinggi baris lebih proporsional */
+  }
+
+  .galleryItem:nth-child(1) {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+
+  .sectionTitle {
+    font-size: 2.2rem;
   }
 }
 
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
+@media (max-width: 768px) {
+  .locationImageWrapper {
+    height: 250px !important;
+    /* Gambar diperkecil sesuai permintaan */
   }
 
-  .intro {
-    gap: 16px;
+  .locationSection {
+    padding: 3rem 5% !important;
+    /* Padding lebih rapat agar pas di layar HP */
   }
 
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
+  .locationGrid {
+    grid-template-columns: 1fr !important;
+    /* Memastikan satu kolom di mobile */
+  }
+
+  .locationInfo {
+    padding: 1.5rem;
+    /* Jarak yang pas untuk mobile */
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
+@media (max-width: 480px) {
+  .titleBig {
+    font-size: 2.8rem;
   }
 
-  .page {
-    --background: #000;
-    --foreground: #000;
+  .galleryGrid {
+    grid-template-columns: 1fr !important;
+    grid-auto-rows: 250px !important;
+  }
 
-    --text-primary: #ededed;
-    --text-secondary: #999;
-
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
+  .galleryItem:nth-child(1) {
+    grid-column: span 1;
   }
 }

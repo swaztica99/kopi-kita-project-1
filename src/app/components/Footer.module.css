@@ -1,0 +1,144 @@
+/* app/components/Footer.module.css */
+.footer {
+    background-color: #050505;
+    color: #fff;
+    padding: 4rem 5% 2rem;
+    border-top: 1px solid rgba(212, 163, 115, 0.1);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    /* DESKTOP: Layout Datar (Horizontal) */
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+}
+
+/* Bagian Kiri: Identitas */
+.brand {
+    flex: 2;
+    /* Memberikan ruang lebih untuk deskripsi */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.logo {
+    font-family: serif;
+    color: #d4a373;
+    margin-bottom: 1rem;
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.description {
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.6;
+    max-width: 350px;
+    font-size: 0.9rem;
+}
+
+/* Bagian Tengah: Navigasi */
+.nav {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Navigasi tetap di tengah kolomnya */
+}
+
+.heading {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    color: #fff;
+    font-weight: 600;
+}
+
+.links {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    align-items: center;
+}
+
+.links a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.links a:hover {
+    color: #d4a373;
+}
+
+/* Bagian Kanan: Sosmed */
+.social {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    /* Ikon rata kanan */
+}
+
+.socialGrid {
+    display: flex;
+    gap: 1.2rem;
+}
+
+.socialIcon {
+    color: #fff;
+    font-size: 1.4rem;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.socialIcon:hover {
+    color: #d4a373;
+    transform: translateY(-5px);
+}
+
+.bottomBar {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: center;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.8rem;
+    width: 100%;
+}
+
+/* MOBILE: Semua Rata Kiri */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+        gap: 3rem;
+    }
+
+    .brand,
+    .nav,
+    .social {
+        flex: none;
+        width: 100%;
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .links {
+        align-items: flex-start;
+    }
+
+    .socialGrid {
+        justify-content: flex-start;
+    }
+
+    .description {
+        max-width: 100%;
+    }
+}
